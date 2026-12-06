@@ -18,12 +18,8 @@ Minimalist self-hosted document management platform (Paperless alternative) on F
 | **Source** | [https://github.com/papra-hq/papra](https://github.com/papra-hq/papra) |
 | **Website** | [https://papra.app](https://papra.app) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
-
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -144,6 +140,14 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
+### Fjord
+
+Install and manage **Papra** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install papra
+```
+
 ### Bastille
 
 > [!WARNING]
@@ -212,6 +216,11 @@ Open `http://<server>:1221` from another machine (the server's own browser can't
 | Port | Protocol | Description |
 |------|----------|-------------|
 | `1221` | TCP | Web UI (nginx serving the SPA + reverse-proxying /api/ to the node backend) |
+
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)

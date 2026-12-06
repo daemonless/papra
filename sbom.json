@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-25T13:45:40Z",
+  "generated": "2026-12-06T10:19:46Z",
   "image": "papra",
   "tags": {
     "latest": {
       "app_version": "26.7.1",
       "arch": "amd64",
-      "generated": "2026-11-25T13:43:05Z",
+      "generated": "2026-12-06T10:18:12Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -245,7 +245,7 @@
               "MIT"
             ],
             "name": "brotli",
-            "version": "1.2.1_1,1"
+            "version": "1.2.1_2,1"
           },
           {
             "licenses": [
@@ -259,7 +259,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.132"
+            "version": "3.134"
           },
           {
             "licenses": [
@@ -267,7 +267,7 @@
               "MPL11"
             ],
             "name": "cairo",
-            "version": "1.18.6,3"
+            "version": "1.18.6_1,3"
           },
           {
             "licenses": [
@@ -281,21 +281,28 @@
               "MIT"
             ],
             "name": "curl",
-            "version": "8.23.0"
+            "version": "8.23.0_1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "dsu",
+            "version": "0.1.1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "expat",
-            "version": "2.10.0"
+            "version": "2.11.0_1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "fontconfig",
-            "version": "2.18.3,1"
+            "version": "2.18.4,1"
           },
           {
             "licenses": [
@@ -303,14 +310,14 @@
               "FTL"
             ],
             "name": "freetype2",
-            "version": "2.14.3"
+            "version": "2.14.3_1"
           },
           {
             "licenses": [
               "LGPL21"
             ],
             "name": "fribidi",
-            "version": "1.0.18"
+            "version": "1.0.18_1"
           },
           {
             "licenses": [
@@ -318,21 +325,21 @@
               "LGPL21+"
             ],
             "name": "gettext-runtime",
-            "version": "1.0_1"
+            "version": "1.0_2"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "giflib",
-            "version": "6.1.3"
+            "version": "6.1.3_1"
           },
           {
             "licenses": [
               "LGPL20"
             ],
             "name": "glib",
-            "version": "2.88.3,2"
+            "version": "2.88.3_1,2"
           },
           {
             "licenses": [
@@ -348,14 +355,14 @@
               "GPLv2"
             ],
             "name": "graphite2",
-            "version": "1.3.15_1"
+            "version": "1.3.15_2"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "harfbuzz",
-            "version": "15.0.0"
+            "version": "15.2.0_1"
           },
           {
             "licenses": [
@@ -378,7 +385,7 @@
               "Unicode-3.0"
             ],
             "name": "icu",
-            "version": "76.1,1"
+            "version": "76.1_1,1"
           },
           {
             "licenses": [
@@ -401,7 +408,7 @@
               "ZLIB"
             ],
             "name": "jpeg-turbo",
-            "version": "3.2.1"
+            "version": "3.2.1_1"
           },
           {
             "licenses": [
@@ -415,7 +422,7 @@
               "BSD2CLAUSE"
             ],
             "name": "leptonica",
-            "version": "1.87.0"
+            "version": "1.87.0_1"
           },
           {
             "licenses": [
@@ -429,7 +436,7 @@
               "MIT"
             ],
             "name": "libX11",
-            "version": "1.8.14,1"
+            "version": "1.8.14_1,1"
           },
           {
             "licenses": [
@@ -443,14 +450,14 @@
               "MIT"
             ],
             "name": "libXdmcp",
-            "version": "1.1.5"
+            "version": "1.1.5_1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "libXext",
-            "version": "1.3.7,1"
+            "version": "1.3.7_1,1"
           },
           {
             "licenses": [
@@ -464,7 +471,7 @@
               "MIT"
             ],
             "name": "libXrender",
-            "version": "0.9.13"
+            "version": "0.9.13_1"
           },
           {
             "licenses": [
@@ -479,7 +486,7 @@
               "BSD2CLAUSE"
             ],
             "name": "libarchive",
-            "version": "3.8.11,1"
+            "version": "3.8.11_1,1"
           },
           {
             "licenses": [
@@ -500,21 +507,21 @@
               "BSD2CLAUSE"
             ],
             "name": "libedit",
-            "version": "3.1.20260512,1"
+            "version": "3.1.20260512_1,1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "libffi",
-            "version": "3.8.0"
+            "version": "3.8.2"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "libfmt",
-            "version": "12.1.0"
+            "version": "12.1.0_1"
           },
           {
             "licenses": [
@@ -536,14 +543,14 @@
               "GPLv2"
             ],
             "name": "liblz4",
-            "version": "1.11.1,1"
+            "version": "1.11.1_1,1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "libnghttp2",
-            "version": "1.71.0"
+            "version": "1.71.0_1"
           },
           {
             "licenses": [
@@ -571,7 +578,7 @@
               "BSD3CLAUSE"
             ],
             "name": "libssh2",
-            "version": "1.11.1_1,3"
+            "version": "1.11.1_2,3"
           },
           {
             "licenses": [
@@ -587,49 +594,49 @@
               "LGPL3+"
             ],
             "name": "libunistring",
-            "version": "1.4.2"
+            "version": "1.4.2_1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "libuv",
-            "version": "1.52.1_1"
+            "version": "1.52.1_2"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "libxcb",
-            "version": "1.17.0"
+            "version": "1.17.0_1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "libxml2",
-            "version": "2.15.4"
+            "version": "2.15.4_1"
           },
           {
             "licenses": [
               "APACHE20"
             ],
             "name": "lief",
-            "version": "0.17.6"
+            "version": "0.17.6_1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "llhttp",
-            "version": "9.4.4"
+            "version": "9.4.4_1"
           },
           {
             "licenses": [
               "GPLv2"
             ],
             "name": "lzo2",
-            "version": "2.10_2"
+            "version": "2.10_3"
           },
           {
             "licenses": [
@@ -658,7 +665,7 @@
               "BSD2CLAUSE"
             ],
             "name": "nginx",
-            "version": "1.30.7,3"
+            "version": "1.30.8_4,3"
           },
           {
             "licenses": [
@@ -679,35 +686,42 @@
               "LGPL21+"
             ],
             "name": "pango",
-            "version": "1.58.2"
+            "version": "1.58.2_1"
           },
           {
             "licenses": [
               "BSD3CLAUSE"
             ],
             "name": "pcre2",
-            "version": "10.49"
+            "version": "10.49_1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "pixman",
-            "version": "0.46.4"
+            "version": "0.46.4_1"
           },
           {
             "licenses": [
               "BSD2CLAUSE"
             ],
             "name": "pkg",
-            "version": "2.9.3"
+            "version": "2.9.4"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "pkg-slim",
+            "version": "0.1.3"
           },
           {
             "licenses": [
               "libpng-2.0"
             ],
             "name": "png",
-            "version": "1.6.59_1"
+            "version": "1.6.59_2"
           },
           {
             "licenses": [
@@ -722,14 +736,14 @@
               "PSFL"
             ],
             "name": "python312",
-            "version": "3.12.16"
+            "version": "3.12.16_1"
           },
           {
             "licenses": [
               "GPLv3"
             ],
             "name": "readline",
-            "version": "8.3.6"
+            "version": "8.3.6_1"
           },
           {
             "licenses": [
@@ -744,21 +758,21 @@
               "MIT"
             ],
             "name": "spdlog",
-            "version": "1.17.0"
+            "version": "1.17.0_1"
           },
           {
             "licenses": [
               "PD"
             ],
             "name": "sqlite3",
-            "version": "3.54.1,1"
+            "version": "3.54.1_1,1"
           },
           {
             "licenses": [
               "APACHE20"
             ],
             "name": "tesseract",
-            "version": "5.5.4"
+            "version": "5.5.5"
           },
           {
             "licenses": [
@@ -772,7 +786,7 @@
               "BSD3CLAUSE"
             ],
             "name": "tiff",
-            "version": "4.7.2"
+            "version": "4.7.2_1"
           },
           {
             "licenses": [
@@ -801,7 +815,7 @@
               "GPLv2"
             ],
             "name": "zstd",
-            "version": "1.5.7_2"
+            "version": "1.5.7_3"
           }
         ],
         "go": [
@@ -5093,7 +5107,7 @@
       "source": "upstream",
       "summary": {
         "dotnet": 0,
-        "freebsd": 111,
+        "freebsd": 113,
         "go": 11,
         "java": 0,
         "node": 842,
@@ -5101,7 +5115,7 @@
         "python": 2,
         "ruby": 0,
         "rust": 0,
-        "total": 966
+        "total": 968
       }
     }
   }
