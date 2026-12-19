@@ -139,16 +139,26 @@ RUN pnpm --filter "@papra/app-server..." run build
 RUN node -e "const fs=require('fs');const dir='apps/papra-server';const pkg=JSON.parse(fs.readFileSync(dir+'/package.json','utf8'));const miss=[];for(const [name,spec] of Object.entries(pkg.dependencies||{})){if(spec.startsWith('workspace:')||spec.startsWith('catalog:'))continue;let v;for(const base of ['node_modules/',dir+'/node_modules/']){try{v=JSON.parse(fs.readFileSync(base+name+'/package.json','utf8')).version;break}catch(e){}}if(v)pkg.dependencies[name]=v;else miss.push(name)}if(miss.length){console.error('PIN FAILED, deps not found on disk: '+miss.join(', '));process.exit(1)}fs.writeFileSync(dir+'/package.json',JSON.stringify(pkg,null,2)+'\n');console.log('pinned server deps to installed versions')"
 RUN pnpm --filter=@papra/app-server --prod --legacy deploy /app/production
 
-# FreeBSD runtime extras, merged into the deployed tree (workspace stays pristine
-# so the frozen lockfile holds — pnpm add there re-resolves upstream pins):
-# - @img/sharp-wasm32: sharp has no FreeBSD prebuilt; wasm fallback, pinned to
-#   sharp's exact version (guard below).
+# Hoist sharp to top-level node_modules (needed since papra 26.6.2 dropped
+# `nodeLinker: hoisted`) and merge FreeBSD runtime extras into the deployed
+# tree (workspace stays pristine so the frozen lockfile holds — pnpm add there
+# re-resolves upstream pins):
+# - @img/sharp-wasm32: sharp has no FreeBSD prebuilt; wasm fallback matched
+#   dynamically to the exact sharp version installed by the lockfile.
 # - temporal-polyfill: FreeBSD's node26 is built without the Temporal global;
 #   the s6 run script preloads it via `node --import`.
 # Installed in a scratch dir because npm can't parse the deployed package.json
 # (pnpm `catalog:` protocol); tar-merged so existing scoped dirs merge cleanly.
-RUN mkdir -p /tmp/extras && cd /tmp/extras && npm init -y >/dev/null && \
-    npm install --force @img/sharp-wasm32@0.35.4 temporal-polyfill@0.3.2 && \
+RUN cd /app/production && \
+    if [ ! -e node_modules/sharp ]; then \
+      SRC=$(ls -d node_modules/.pnpm/sharp@*/node_modules/sharp 2>/dev/null | head -1); \
+      [ -n "$SRC" ] || { echo "sharp not found in virtual store"; exit 1; }; \
+      ln -sfn "${SRC#node_modules/}" node_modules/sharp && echo "hoisted sharp -> ${SRC#node_modules/}"; \
+    fi && \
+    SHARP_VER=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).version)' node_modules/sharp/package.json) && \
+    echo "Installing @img/sharp-wasm32@${SHARP_VER}" && \
+    mkdir -p /tmp/extras && cd /tmp/extras && npm init -y >/dev/null && \
+    npm install --force "@img/sharp-wasm32@${SHARP_VER}" temporal-polyfill@0.3.2 && \
     tar cf - -C node_modules . | tar xf - -C /app/production/node_modules && \
     rm -rf /tmp/extras
 
