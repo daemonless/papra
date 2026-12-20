@@ -1,7 +1,10 @@
 #!/bin/sh
 echo "[init] Initializing Papra..."
 
-mkdir -p /app_data/db /app_data/documents /ingestion
-chown -R bsd:bsd /app_data /ingestion
+# Never chown /ingestion (watched drop-in user mount).
+mkdir -p /app_data/db /app_data/documents /ingestion 2>/dev/null || true
+if [ "$(id -u)" = 0 ]; then
+    chown -R bsd:bsd /app_data
+fi
 
 echo "[init] Done"
