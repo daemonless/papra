@@ -26,26 +26,20 @@ RUN pkg update && pkg install -y \
     git-lite jq \
     && pkg clean -ay
 
-# Enable pnpm via corepack (Papra pins pnpm 11.1.1).
-RUN corepack enable && corepack prepare pnpm@11.1.1 --activate
+# PIN: pnpm 12 lacks FreeBSD binaries; stay on pnpm 11 and drop packageManager
+RUN corepack enable && corepack prepare pnpm@latest-11 --activate
 
-# Clone the latest release tag.
-# Resolve the version from the GitHub API. If a token is mounted (CI), pass it via
-# fetch's HTTP_AUTH env (basic auth, x-access-token user) so we get the higher API
-# rate limit on shared runner IPs. We do NOT inject the token into the URL with sed:
-# CI hands out a stateless JWT GITHUB_TOKEN that breaks URL parsing (empty tag ->
-# `git clone --branch ""`). Both this build recipe and upstream papra are public,
-# so the git clone itself stays unauthenticated.
+# Clone the latest release tag using daemonless fetch (uses /run/secrets/github_token
+# when mounted in CI). Both this build recipe and upstream papra are public, so the
+# git clone itself stays unauthenticated. Drop packageManager after clone so corepack
+# stays on pnpm 11.
 WORKDIR /build
 RUN --mount=type=secret,id=github_token \
-    GITHUB_TOKEN=$(cat /run/secrets/github_token 2>/dev/null || echo ""); \
-    if [ -n "${GITHUB_TOKEN}" ]; then \
-      export HTTP_AUTH="basic:*:x-access-token:${GITHUB_TOKEN}"; \
-    fi && \
-    VERSION=$(fetch -qo - "${UPSTREAM_URL}" | jq -r '[.[].tag_name | select(startswith("@papra/app@"))][0]') && \
+    VERSION=$(daemonless fetch --jq '[.[].tag_name | select(startswith("@papra/app@"))][0]' "${UPSTREAM_URL}") && \
     echo "Resolved VERSION=$VERSION" && \
     git clone --depth 1 --branch ${VERSION} \
       https://github.com/papra-hq/papra.git . && \
+    jq 'del(.packageManager)' package.json > package.json.tmp && mv package.json.tmp package.json && \
     echo "${VERSION##*@}" > /tmp/app_version
 
 # Override pnpm supportedArchitectures — upstream locks to Linux only.
@@ -223,7 +217,7 @@ LABEL org.opencontainers.image.title="Papra" \
       org.opencontainers.image.licenses="AGPL-3.0" \
       org.opencontainers.image.vendor="daemonless" \
       org.opencontainers.image.authors="daemonless" \
-      io.daemonless.category="Productivity" \
+      io.daemonless.category="Productivity & Docs" \
       io.daemonless.port="1221" \
       io.daemonless.volumes="/app_data" \
       io.daemonless.arch="${FREEBSD_ARCH}" \
