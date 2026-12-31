@@ -4,7 +4,7 @@ x-daemonless:
   class: "service"
   title: "Papra"
   icon: ":material-file-document-multiple:"
-  category: "Productivity"
+  category: "Productivity & Docs"
   description: "Minimalist self-hosted document management platform (Paperless alternative) on FreeBSD."
   upstream_url: "https://github.com/papra-hq/papra"
   web_url: "https://papra.app"
